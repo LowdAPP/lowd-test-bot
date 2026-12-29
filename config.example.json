@@ -1,0 +1,13 @@
+{
+  "company": "Exemplo",
+  "owner": "Ana",
+  "people": ["Ana (dona das apps)", "Rui (testa as apps)"],
+  "apps": {
+    "loja": { "name": "Loja", "about": "loja online: produtos, carrinho e encomendas" },
+    "crm": { "name": "CRM", "about": "clientes e negócios" }
+  },
+  "projectsDir": "~/Projects",
+  "repos": { "Loja": ["loja"], "CRM": ["crm/api", "crm/web"] },
+  "productionBackups": null,
+  "blockedTerminals": ["Shell"]
+}

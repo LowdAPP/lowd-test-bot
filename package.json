@@ -1,0 +1,26 @@
+{
+  "name": "lowd-test-bot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env src/main.ts",
+    "announce": "node --env-file=.env src/announce.ts",
+    "pin": "node src/set-pin.ts",
+    "test": "BOT_CONFIG=config.example.json node --test test/*.test.ts",
+    "check": "tsc"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "7.2.4",
+    "qrcode": "1.5.4",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/qrcode": "1.5.6",
+    "typescript": "7.1.2"
+  }
+}
