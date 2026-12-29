@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node --env-file=.env src/main.ts",
+    "start": "node --disable-warning=ExperimentalWarning --env-file=.env src/main.ts",
     "announce": "node --env-file=.env src/announce.ts",
     "pin": "node src/set-pin.ts",
     "test": "BOT_CONFIG=config.example.json node --test test/*.test.ts",

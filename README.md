@@ -22,6 +22,10 @@ Every other chat is ignored.
 - Questions are sent with a read-only instruction. That is **an instruction to the agent, not a sandbox**: an agent running with write access could still ignore it.
 - Voice notes are transcribed locally with whisper.cpp and deleted. The resulting text goes to Claude.
 
+## Memory
+
+Kept in SQLite (`data/memoria.db`, built into Node): recent conversation, terminal answers and announcements for 30 days, and facts until deleted. Owner commands: `lembra-te que …`, `o que sabes?`, `esquece o 3`. The private chat can see group facts and announcements; the group never sees private memory. Exchanges that mention credentials or contain an email address are replaced by a note.
+
 ## Setup
 
 Requires macOS, Node 22.18+, the `claude` CLI and Maestri. Voice also needs `brew install ffmpeg whisper-cpp`.
@@ -36,7 +40,7 @@ npm start                             # open http://127.0.0.1:4791 and scan the 
 
 For voice, save [`ggml-large-v3-turbo-q5_0.bin`](https://huggingface.co/ggerganov/whisper.cpp/tree/main) in `data/modelo/`.
 
-`.env`, `config.json` and `data/` (WhatsApp session, PIN hash, reports) are git-ignored. Keep them that way: the session gives access to the WhatsApp account.
+`.env`, `config.json` and `data/` (WhatsApp session, PIN hash, reports, memory) are git-ignored. Keep them that way: the session gives access to the WhatsApp account.
 
 ## Commands
 

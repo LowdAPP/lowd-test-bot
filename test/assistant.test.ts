@@ -33,5 +33,5 @@ test('leva a conversa anterior para a resposta seguinte', async () => {
   const prompts: string[] = [];
   const bot = new Assistant(fresh(), async prompt => { prompts.push(prompt); return plain('De que app?'); });
   await Promise.all([bot.answer(message('@1 não abre')), bot.answer(message('@1 loja'))]);
-  assert.match(prompts[1]!, /Rui: não abre\nBot: De que app\?/);
+  assert.match(prompts[1]!, /Rui: não abre\n\[.+\] Bot: De que app\?/);
 });
