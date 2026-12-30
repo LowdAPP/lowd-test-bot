@@ -29,6 +29,15 @@ test('responde mesmo quando a IA falha ou o limite acaba', async () => {
   assert.equal((await limited.answer(message('@1 olá'))).text, 'oi');
   assert.match((await limited.answer(message('@1 olá'))).text, /muitas mensagens/);
 });
+test('limite da IA: explica o que se passa e guarda a mensagem', async () => {
+  const prompts: string[] = [];
+  let down = true;
+  const bot = new Assistant(fresh(), async prompt => { if (down) throw new Error('Claude falhou (código 1): usage limit reached'); prompts.push(prompt); return plain('ok'); });
+  assert.match((await bot.answer(message('@1 a mesa não aparece'))).text, /limite de utilização/);
+  down = false;
+  await bot.answer(message('@1 olá'));
+  assert.match(prompts[0]!, /a mesa não aparece/);
+});
 test('leva a conversa anterior para a resposta seguinte', async () => {
   const prompts: string[] = [];
   const bot = new Assistant(fresh(), async prompt => { prompts.push(prompt); return plain('De que app?'); });

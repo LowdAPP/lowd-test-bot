@@ -67,7 +67,7 @@ export const askClaude: Ask = prompt => new Promise((resolve, reject) => {
   child.on('close', code => {
     try {
       const result = JSON.parse(out);
-      if (code !== 0 || result.is_error || typeof result.structured_output?.resposta !== 'string' || !Array.isArray(result.structured_output.seccoes)) throw new Error(String(result.subtype));
+      if (code !== 0 || result.is_error || typeof result.structured_output?.resposta !== 'string' || !Array.isArray(result.structured_output.seccoes)) throw new Error(String(result.is_error && result.result || result.subtype).slice(0, 300));
       resolve(result.structured_output);
     } catch (error) { reject(new Error(`Claude falhou (código ${code}): ${error}`)); }
   });
@@ -128,7 +128,10 @@ export class Assistant {
       const names = await this.orders?.names();
       result = await this.ask(`${status ? `Estado dos desenvolvimentos:\n<dados>\n${status}\n</dados>\n\n` : ''}${names ? `Terminais disponíveis:\n${names}\n\n` : ''}${this.memory.context(this.scope, text)}\n\nMensagem nova, a que respondes:\n${line}`);
     } catch (error) {
-      console.error(String(error));
+      console.error(new Date().toISOString(), this.scope, String(error));
+      // Fica na memória, para a mensagem não se perder quando a IA voltar.
+      this.memory.exchange(this.scope, message.author, text.slice(0, 2000), '(não respondi: a IA falhou)');
+      if (/limit/i.test(String(error))) return { text: `⏳ Atingi o limite de utilização da IA e não consigo responder à vontade até ele renovar. Entretanto, *bug ${APPS[0]}:*, *ideia ${APPS[0]}:* e *lista* continuam a funcionar.` };
       return { text: `Agora não consegui responder. Para registar algo, escreve *bug ${APPS[0]}:* e o que aconteceu, ou *ajuda*.` };
     }
     if (this.orders && result.terminal) {
